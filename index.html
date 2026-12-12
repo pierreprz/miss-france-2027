@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jury Miss France 2027</title>
+<meta name="claude:search" content="Feuille de notation pour regarder l'élection Miss France 2027 entre amis. Chaque spectateur note les 31 candidates régionales sur 20, ajoute des coups de cœur et des commentaires, et son podium se construit tout seul. On marque ensuite les qualifiées, le top 5 et l'élue pour refaire son classement à chaque étape. Façon carte de jury de concours de beauté, avec écharpes roses et couronne dorée.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,600;6..96,700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, soirée télé entre potes, festif mais chic
+   IDEA la carte de notation d'un juré de concours de beauté, écharpes de Miss
+   PICTURE le podium personnel (or, argent, bronze) qui se construit en direct
+   COLOUR blanc, encre prune, rose couture #c8175d dominant, or #c99a17 pour la couronne
+   TYPE Bodoni Moda (magazine de mode) + Jost
+   LAYOUT laptop : titre et juré à gauche, podium à droite, puis grille des 31 ; téléphone : titre, podium, filtres, cartes */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150a10);--ink:light-dark(#22101a,#f7e9f0);--mute:light-dark(#6e5562,#c3a9b7);--rose:light-dark(#c8175d,#ff4d8f);--roseD:light-dark(#8f0f42,#ff7aab);--band:light-dark(#c8175d,#5e0a2d);--bandInk:#fff;--card:light-dark(#fff,#21121a);--line:light-dark(#ecd6e0,#3d2430);--soft:light-dark(#fbeef3,#2a1620);--gold:#c99a17;--silver:light-dark(#9aa3ad,#b6bec7);--bronze:light-dark(#b36a35,#d08a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--band);color:var(--bandInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,52px));position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:auto -10% -60% 40%;height:120%;background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);pointer-events:none}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end;position:relative;z-index:1}
+h1{font:700 clamp(40px,6vw,64px)/1.02 "Bodoni Moda",Didot,serif;letter-spacing:-.02em;margin:0 0 14px}
+.lead{margin:0 0 22px;max-width:34em;font-size:17px;opacity:.95}
+.juror{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.juror label{font-weight:500}
+.juror input{font:500 16px Jost,sans-serif;padding:10px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff;width:13em}
+.juror input::placeholder{color:rgba(255,255,255,.75)}
+.prog{margin-top:18px;display:flex;align-items:center;gap:12px;font-weight:500}
+.bar{flex:1;max-width:260px;height:8px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .3s}
+.podium{background:var(--card);color:var(--ink);border-radius:22px;padding:20px 18px 0;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.podium h2{font:700 22px "Bodoni Moda",serif;margin:0 0 4px}
+.podium p.hint{margin:0 0 10px;color:var(--mute);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;min-height:250px}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center}
+.who{padding:0 4px 8px;width:100%}
+.who b{display:block;font:700 17px/1.15 "Bodoni Moda",serif;overflow-wrap:anywhere}
+.who small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.who .sc{display:inline-block;margin-top:4px;font-weight:600;font-size:15px;white-space:nowrap}
+.block{width:100%;border-radius:12px 12px 0 0;display:flex;justify-content:center;padding-top:10px;font:700 34px "Bodoni Moda",serif;color:#fff;transition:height .4s}
+.p1 .block{height:120px;background:linear-gradient(#ddb53a,var(--gold))}
+.p2 .block{height:86px;background:linear-gradient(#b9c1ca,var(--silver))}
+.p3 .block{height:64px;background:linear-gradient(#cf8a55,var(--bronze))}
+.step.empty .who b{color:var(--mute);font-weight:600}
+.step.empty .block{opacity:.35}
+.crown{width:46px;height:30px;margin-bottom:2px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px Jost,sans-serif;padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:42px}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.search{font:16px Jost,sans-serif;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,280px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 16px 16px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.card.done{border-color:color-mix(in srgb,var(--rose) 45%,var(--line))}
+.sash{margin:0 -16px 12px;padding:8px 16px;background:var(--soft);color:var(--roseD);font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.card.done .sash{background:var(--rose);color:#fff}
+.sash span:last-child{opacity:.8;font-weight:500}
+.card h3{font:700 23px/1.1 "Bodoni Moda",serif;margin:0 0 4px;letter-spacing:-.01em}
+.bio{color:var(--mute);font-size:14px;margin:0 0 12px;line-height:1.4;flex:1}
+.rate{display:flex;align-items:center;gap:12px}
+.num{font:700 34px/1 "Bodoni Moda",serif;min-width:2.6em;white-space:nowrap}
+.num small{font:500 14px Jost,sans-serif;color:var(--mute)}
+.num.none{color:var(--mute);opacity:.5}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:44px;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--rose) var(--p),var(--line) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:var(--rose)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--rose);margin-top:-9px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--rose)}
+.unrated input[type=range]::-webkit-slider-runnable-track{background:var(--line)}
+.unrated input[type=range]::-webkit-slider-thumb{border-color:var(--mute)}
+.heart{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none}
+.heart svg{width:22px;height:22px;fill:none;stroke:var(--mute);stroke-width:2}
+.heart[aria-pressed=true]{border-color:var(--rose);background:var(--soft)}
+.heart[aria-pressed=true] svg{fill:var(--rose);stroke:var(--rose)}
+.row2{display:flex;gap:8px;margin-top:10px}
+.row2 input{flex:1;font:15px Jost,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.clear{font:500 13px Jost,sans-serif;border:0;background:none;color:var(--mute);cursor:pointer;text-decoration:underline;padding:0 4px}
+.ranking{margin-top:36px;border-top:1px solid var(--line);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.ranking h2{font:700 30px "Bodoni Moda",serif;margin:0 0 8px}
+.ranking ol{margin:0;padding:0;list-style:none}
+.ranking li{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ranking li b{font-family:"Bodoni Moda",serif;font-size:18px}
+.ranking li .s{font-weight:600;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{font:600 15px Jost,sans-serif;padding:11px 18px;border-radius:999px;border:1.5px solid var(--rose);background:var(--rose);color:#fff;cursor:pointer;min-height:44px}
+.btn.ghost{background:transparent;color:var(--roseD)}
+textarea{width:100%;min-height:150px;margin-top:12px;font:14px/1.5 ui-monospace,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.note{color:var(--mute);font-size:14px}
+.empty-list{color:var(--mute);padding:20px 0}
+.stage{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;padding:12px;border-radius:16px;background:var(--soft)}
+.stage>span{font-weight:600;margin-right:4px}
+.off{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}
+.off select{font:15px Jost,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1}
+.badge{display:inline-block;margin-left:6px;background:var(--card);color:var(--roseD);border-radius:999px;padding:0 8px;font-size:12px;font-weight:600}
+.card.lv1,.card.lv2{border-color:var(--rose)}
+.card.lv3{border:2px solid var(--gold)}
+.card.lv3 .sash{background:var(--gold);color:#fff}
+.official{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px;font-weight:500;color:var(--roseD)}
+@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}.ranking{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{min-height:220px}.who b{font-size:15px}.p1 .block{height:96px}.p2 .block{height:70px}.p3 .block{height:52px}.toolbar{flex-direction:column;align-items:stretch}.search{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap head">
+    <div>
+      <h1>Le jury du canapé</h1>
+      <p class="lead">Miss France 2027, ce soir sur TF1 en direct du Futuroscope. Note les 31 candidates sur 20 au fil des tableaux : ton podium se fait tout seul.</p>
+      <div class="juror"><label for="juror">Juré·e :</label><input id="juror" placeholder="Ton prénom" maxlength="30" autocomplete="off"></div>
+      <div class="prog"><div class="bar"><i id="barFill" style="width:0"></i></div><span id="progTxt">0 / 31 notées</span></div>
+    </div>
+    <section class="podium" aria-label="Mon podium">
+      <h2 id="podTitle">Mon podium</h2>
+      <p class="hint" id="podHint">Note tes premières candidates, elles montent ici.</p>
+      <p class="official" id="official" hidden></p>
+      <div class="steps" id="steps"></div>
+    </section>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <div class="stage" role="group" aria-label="Étape du classement"><span>Classement sur :</span><button class="chip" data-s="0" aria-pressed="true">Les 31</button><button class="chip" data-s="1" aria-pressed="false" id="st1">Qualifiées (0)</button><button class="chip" data-s="2" aria-pressed="false" id="st2">Top 5 (0)</button></div>
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="Filtrer">
+        <button class="chip" data-f="all" aria-pressed="true">Toutes</button>
+        <button class="chip" data-f="todo" aria-pressed="false">À noter</button>
+        <button class="chip" data-f="done" aria-pressed="false">Notées</button>
+        <button class="chip" data-f="fav" aria-pressed="false">Coups de cœur</button>
+      </div>
+      <input class="search" id="q" type="search" placeholder="Chercher une région, un prénom" autocomplete="off">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty-list" id="emptyList" hidden>Aucune candidate ne correspond.</p>
+
+    <section class="ranking">
+      <div>
+        <h2>Mon classement complet</h2>
+        <ol id="rankList"></ol>
+        <p class="note" id="rankEmpty">Pas encore de note. Bouge un curseur pour commencer.</p>
+      </div>
+      <div>
+        <h2>Partager avec le groupe</h2>
+        <p class="note">Copie ton classement pour le coller dans la conversation et comparer avec les autres à la fin de la soirée. Tes notes restent enregistrées sur ton téléphone.</p>
+        <div class="btns">
+          <button class="btn" id="copyBtn">Copier mon classement</button>
+          <button class="btn ghost" id="resetBtn">Tout effacer</button>
+        </div>
+        <textarea id="shareTxt" readonly hidden aria-label="Texte du classement"></textarea>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const C=[
+["Alsace","Chiara Blazevic",24,"Alternante en événementiel"],
+["Aquitaine","Solène Videau",22,"Étudiante en école de mode"],
+["Auvergne","Lina Berthelier",24,"Alternante en commerce d'ingénierie"],
+["Bourgogne","Ilona Perrot",23,"Infirmière en psychiatrie"],
+["Bretagne","Margot Ferré-Bernard",21,"Étudiante en 3e année de droit"],
+["Centre-Val de Loire","Justine Bourrelier",26,"Cheffe de projet marketing"],
+["Champagne-Ardenne","Céline Leduc",24,"Future professeure des écoles"],
+["Corse","Satine Nomary",20,"Hôtesse de l'air"],
+["Côte d'Azur","May Haoues",19,"Étudiante en école de commerce"],
+["Franche-Comté","Emma Ninot",21,"Infirmière et sauveteuse en mer"],
+["Guadeloupe","Julia Désirée",21,"Conseillère en parfumerie"],
+["Guyane","Sandra Justine",23,"Infirmière en petite enfance"],
+["Île-de-France","Camilla Alash",24,"Étudiante en journalisme, ex-tenniswoman"],
+["Languedoc","Candice Gauch",29,"Consultante"],
+["Limousin","Élise Escuriol",23,"Étudiante en BUT GEA"],
+["Lorraine","Léane Froment",21,"Alternante en seconde main de luxe"],
+["Martinique","Maureen Lucea-Merlin",24,"Gouvernante en EHPAD"],
+["Mayotte","Emma Saïd Issouf",24,"Future professeure des écoles"],
+["Midi-Pyrénées","Carla Rachaïl",23,"Ex-rugbywoman du Stade toulousain"],
+["Nord-Pas-de-Calais","Shana Mendes",19,"Étudiante en LEA"],
+["Normandie","Pauline Gourlez",22,"Comptable"],
+["Nouvelle-Calédonie","Lana Prost",18,"Lycéenne en terminale"],
+["Pays de la Loire","Maëlle Hamon",23,"Accompagnante d'élèves handicapés"],
+["Picardie","Marie Villez",26,"Alternante en communication"],
+["Poitou-Charentes","Mandy Goudal",38,"Gérante d'une boutique de robes de mariée"],
+["Provence","Ophélie Vitalbo",28,"Kinésithérapeute"],
+["La Réunion","Laëtitia Roguet",21,"Préparatrice en pharmacie"],
+["Rhône-Alpes","Julia Grid-Costantino",23,"Cheffe de projet marketing"],
+["Roussillon","Juliette Gauthier",23,"Kinésithérapeute"],
+["Saint-Martin et Saint-Barthélemy","Naïla Parotte",22,"Diplômée en compta, secteur automobile"],
+["Tahiti","Leia Diard",23,"Professeure de danse polynésienne"]
+].map(([r,n,a,j],i)=>({id:i,r,n,a,j}));
+const KEY="missfrance2027-jury";
+let S={name:"",notes:{},fav:{},com:{},res:{},stage:0};
+const lv=c=>S.res[c.id]||0;
+const LV=["En lice","Qualifiée","Top 5","Élue Miss France"];
+let filter="all";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr=v=>String(v).replace(".",",");
+const miss=c=>"Miss "+c.r;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const heartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
+const crown='<svg class="crown" viewBox="0 0 46 30" aria-hidden="true"><path d="M3 26 L6 8 L15 17 L23 3 L31 17 L40 8 L43 26 Z" fill="#c99a17"/><rect x="3" y="24" width="40" height="5" rx="2" fill="#a77d0c"/><circle cx="23" cy="3" r="2.6" fill="#ffe9a8"/><circle cx="6" cy="8" r="2.2" fill="#ffe9a8"/><circle cx="40" cy="8" r="2.2" fill="#ffe9a8"/><circle cx="23" cy="19" r="2.4" fill="#c8175d"/></svg>';
+
+function ranked(st=S.stage){
+  return C.filter(c=>S.notes[c.id]!=null&&lv(c)>=st).sort((a,b)=>S.notes[b.id]-S.notes[a.id]||(S.fav[b.id]?1:0)-(S.fav[a.id]?1:0)||a.r.localeCompare(b.r,"fr"));
+}
+function cardHtml(c){
+  const v=S.notes[c.id],has=v!=null,val=has?v:10;
+  const l=lv(c);
+  return `<article class="card${has?" done":" unrated"} lv${l}" data-id="${c.id}">
+  <div class="sash"><span>${esc(miss(c))}${l?`<span class="badge">${LV[l]}</span>`:""}</span><span>${c.a} ans</span></div>
+  <h3>${esc(c.n)}</h3>
+  <p class="bio">${esc(c.j)}</p>
+  <div class="rate">
+    <div class="num${has?"":" none"}" id="n${c.id}">${has?fr(v):"–"}<small> /20</small></div>
+    <input type="range" min="0" max="20" step="0.5" value="${val}" id="r${c.id}" aria-label="Note de ${esc(miss(c))} sur 20" style="--p:${val*5}%">
+    <button class="heart" id="h${c.id}" aria-pressed="${!!S.fav[c.id]}" aria-label="Coup de cœur pour ${esc(miss(c))}">${heartSvg}</button>
+  </div>
+  <div class="row2"><input id="c${c.id}" placeholder="Robe, défilé, discours…" maxlength="80" value="${esc(S.com[c.id]||"")}" aria-label="Commentaire"><button class="clear" id="x${c.id}"${has?"":" hidden"}>Effacer</button></div>
+  <label class="off" for="o${c.id}">Résultat officiel <select id="o${c.id}">${LV.map((t,i)=>`<option value="${i}"${i===l?" selected":""}>${t}</option>`).join("")}</select></label>
+</article>`;
+}
+function renderGrid(){
+  const q=$("q").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  const list=C.filter(c=>{
+    const has=S.notes[c.id]!=null;
+    if(lv(c)<S.stage)return false;
+    if(filter==="todo"&&has)return false;
+    if(filter==="done"&&!has)return false;
+    if(filter==="fav"&&!S.fav[c.id])return false;
+    if(q){const h=(c.r+" "+c.n).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");if(!h.includes(q))return false}
+    return true;
+  });
+  $("grid").innerHTML=list.map(cardHtml).join("");
+  $("emptyList").hidden=list.length>0;
+  $("emptyList").textContent=S.stage&&!C.some(c=>lv(c)>=S.stage)?"Personne n'est encore marqué à cette étape. Reviens sur « Les 31 » et indique les qualifiées avec le menu « Résultat officiel » de chaque carte.":"Aucune candidate ne correspond.";
+}
+function renderPodium(){
+  const r=ranked();
+  const order=[1,0,2],cls=["p1","p2","p3"],lab=["1","2","3"];
+  $("steps").innerHTML=order.map(i=>{
+    const c=r[i];
+    if(!c)return `<div class="step ${cls[i]} empty"><div class="who">${i===0?crown:""}<b>?</b><small>À désigner</small></div><div class="block">${lab[i]}</div></div>`;
+    return `<div class="step ${cls[i]}"><div class="who">${i===0?crown:""}<b>${esc(c.n)}</b><small>${esc(miss(c))}</small><span class="sc">${fr(S.notes[c.id])}/20${S.fav[c.id]?" ♥":""}</span></div><div class="block">${lab[i]}</div></div>`;
+  }).join("");
+  const nm=S.name.trim();
+  $("podTitle").textContent=nm?"Le podium de "+nm:"Mon podium";
+  const n=r.length,pool=C.filter(c=>lv(c)>=S.stage).length,where=[""," parmi les qualifiées"," parmi le top 5"][S.stage];
+  $("podHint").textContent=S.stage&&!pool?"Aucune candidate marquée à cette étape. Indique les résultats avec le menu « Résultat officiel » sur les cartes.":n===0?"Note tes premières candidates, elles montent ici.":n<pool?`Classement provisoire sur ${n} candidate${n>1?"s":""} notée${n>1?"s":""}${where}.`:S.stage?`Ton classement${where}.`:"Les 31 sont notées. Ta Miss France 2027 est en or.";
+  const tot=C.filter(c=>S.notes[c.id]!=null).length;
+  $("barFill").style.width=(tot/31*100)+"%";
+  $("progTxt").textContent=`${tot} / 31 notée${tot>1?"s":""}`;
+  $("st1").textContent=`Qualifiées (${C.filter(c=>lv(c)>=1).length})`;
+  $("st2").textContent=`Top 5 (${C.filter(c=>lv(c)>=2).length})`;
+  const w=C.find(c=>lv(c)===3),of=$("official");
+  if(w){const pos=ranked(0).indexOf(w);of.textContent=`Officiel : ${w.n}, ${miss(w)}, est élue Miss France 2027. `+(pos>=0?`Tu l'avais classée n°${pos+1} sur ta liste.`:"Tu ne l'avais pas notée.");of.hidden=false}else of.hidden=true;
+  $("rankList").innerHTML=r.map((c,i)=>`<li><span>${i+1}.</span><span><b>${esc(c.n)}</b> <span class="note">${esc(miss(c))}</span>${S.com[c.id]?`<br><span class="note">« ${esc(S.com[c.id])} »</span>`:""}</span><span class="s">${fr(S.notes[c.id])}/20${S.fav[c.id]?" ♥":""}</span></li>`).join("");
+  $("rankEmpty").hidden=n>0;
+}
+function shareText(){
+  const r=ranked(),nm=S.name.trim();
+  if(!r.length)return "Je n'ai encore noté personne !";
+  return `👑 Classement Miss France 2027${nm?" de "+nm:""}${[""," (qualifiées)"," (top 5)"][S.stage]}\n`+r.map((c,i)=>`${i+1}. ${miss(c)} (${c.n}) : ${fr(S.notes[c.id])}/20${S.fav[c.id]?" ♥":""}${S.com[c.id]?" « "+S.com[c.id]+" »":""}`).join("\n");
+}
+function setNote(id,v){
+  S.notes[id]=v;save();
+  const card=document.querySelector(`.card[data-id="${id}"]`);
+  if(card){card.classList.add("done");card.classList.remove("unrated");const n=$("n"+id);n.classList.remove("none");n.innerHTML=fr(v)+"<small> /20</small>";$("r"+id).style.setProperty("--p",v*5+"%");$("x"+id).hidden=false}
+  renderPodium();
+}
+const grid=$("grid");
+grid.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.type==="range")setNote(+t.id.slice(1),+t.value);
+  else if(t.id[0]==="c"){S.com[+t.id.slice(1)]=t.value;save();renderPodium()}
+});
+grid.addEventListener("change",e=>{
+  const t=e.target;if(t.tagName!=="SELECT")return;
+  const id=+t.id.slice(1),v=+t.value;
+  if(v===3)C.forEach(c=>{if(S.res[c.id]===3)S.res[c.id]=2});
+  if(v)S.res[id]=v;else delete S.res[id];
+  save();renderGrid();renderPodium();
+});
+grid.addEventListener("click",e=>{
+  const h=e.target.closest(".heart");
+  if(h){const id=+h.id.slice(1);S.fav[id]=!S.fav[id];h.setAttribute("aria-pressed",S.fav[id]);save();renderPodium();return}
+  const x=e.target.closest(".clear");
+  if(x){const id=+x.id.slice(1);delete S.notes[id];save();renderGrid();renderPodium()}
+});
+document.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
+  filter=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGrid();
+}));
+const syncStage=()=>document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.s===S.stage));
+document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{
+  S.stage=+b.dataset.s;save();syncStage();renderGrid();renderPodium();
+}));
+$("q").addEventListener("input",renderGrid);
+$("juror").addEventListener("input",e=>{S.name=e.target.value;save();renderPodium()});
+$("copyBtn").addEventListener("click",async()=>{
+  const txt=shareText(),ta=$("shareTxt"),b=$("copyBtn");
+  ta.value=txt;ta.hidden=false;
+  try{await navigator.clipboard.writeText(txt);b.textContent="Copié, colle-le dans le groupe !"}
+  catch(e){ta.select();b.textContent="Sélectionne le texte ci-dessous et copie-le"}
+  setTimeout(()=>b.textContent="Copier mon classement",3000);
+});
+let armed=false;
+$("resetBtn").addEventListener("click",()=>{
+  const b=$("resetBtn");
+  if(!armed){armed=true;b.textContent="Sûr ? Clique encore pour tout effacer";setTimeout(()=>{armed=false;b.textContent="Tout effacer"},4000);return}
+  armed=false;S={name:S.name,notes:{},fav:{},com:{},res:{},stage:0};syncStage();save();b.textContent="Tout effacer";$("shareTxt").hidden=true;renderGrid();renderPodium();
+});
+function start(d){
+  if(d&&d.notes)S=Object.assign(S,d);
+  else{try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}}
+  S.res=S.res||{};S.stage=S.stage||0;syncStage();
+  $("juror").value=S.name||"";
+  renderGrid();renderPodium();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body>
+</html>
