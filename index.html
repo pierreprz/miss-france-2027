@@ -115,7 +115,7 @@ textarea{width:100%;min-height:150px;margin-top:12px;font:14px/1.5 ui-monospace,
       <h1>Le jury du canapé</h1>
       <p class="lead">Miss France 2027, ce soir sur TF1 en direct du Futuroscope. Note les 31 candidates sur 20 au fil des tableaux : ton podium se fait tout seul.</p>
       <div class="juror"><label for="juror">Juré·e :</label><input id="juror" placeholder="Ton prénom" maxlength="30" autocomplete="off"></div>
-      <div class="prog"><div class="bar"><i id="barFill" style="width:0"></i></div><span id="progTxt">0 / 31 notées</span></div>
+      <div class="prog"><div class="bar"><i id="barFill" style="width:0"></i></div><span id="progTxt">0 / 31 notées</span><span id="saved" style="opacity:.8;font-size:14px"></span></div>
     </div>
     <section class="podium" aria-label="Mon podium">
       <h2 id="podTitle">Mon podium</h2>
@@ -155,6 +155,10 @@ textarea{width:100%;min-height:150px;margin-top:12px;font:14px/1.5 ui-monospace,
           <button class="btn ghost" id="resetBtn">Tout effacer</button>
         </div>
         <textarea id="shareTxt" readonly hidden aria-label="Texte du classement"></textarea>
+        <h2 style="margin-top:28px">Garder mon classement</h2>
+        <p class="note">Tes notes s'enregistrent toutes seules sur ce téléphone et dans l'adresse de la page. Pour les retrouver à coup sûr (après avoir fermé l'appli, depuis un autre navigateur ou un autre appareil), copie ton lien perso et envoie-le toi en message ou mets-le en favori. Il contient toutes tes notes : au groupe, envoie le lien normal.</p>
+        <div class="btns"><button class="btn" id="linkBtn">Copier mon lien perso</button></div>
+        <textarea id="linkTxt" readonly hidden aria-label="Mon lien perso" style="min-height:90px"></textarea>
       </div>
     </section>
   </div>
@@ -204,7 +208,27 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr=v=>String(v).replace(".",",");
 const miss=c=>"Miss "+c.r;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const b64e=s=>{const u=new TextEncoder().encode(s);let b="";u.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+const b64d=s=>{const b=atob(s.replace(/-/g,"+").replace(/_/g,"/"));return new TextDecoder().decode(Uint8Array.from(b,ch=>ch.charCodeAt(0)))};
+function encState(){
+  const com={};for(const k in S.com)if(S.com[k])com[k]=S.com[k];
+  return b64e(JSON.stringify({u:S.u||0,n:S.name,s:S.stage,t:C.map(c=>S.notes[c.id]==null?-1:S.notes[c.id]*2),f:C.filter(c=>S.fav[c.id]).map(c=>c.id),r:S.res,c:com}));
+}
+function decState(h){
+  const o=JSON.parse(b64d(h)),notes={},fav={};
+  (o.t||[]).forEach((v,i)=>{if(v>=0&&i<C.length)notes[i]=v/2});
+  (o.f||[]).forEach(i=>fav[i]=true);
+  return {u:o.u||0,name:o.n||"",stage:o.s||0,notes,fav,res:o.r||{},com:o.c||{}};
+}
+const permalink=()=>location.origin+location.pathname+"#s="+encState();
+let hashT;
+const save=()=>{
+  S.u=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(hashT);
+  hashT=setTimeout(()=>{try{history.replaceState(null,"",location.pathname+location.search+"#s="+encState())}catch(e){}},600);
+  const sv=$("saved");if(sv){sv.textContent="✓ enregistré";sv.style.opacity=1}
+};
 const heartSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.6 4.5 7 4.5c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.5 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 const crown='<svg class="crown" viewBox="0 0 46 30" aria-hidden="true"><path d="M3 26 L6 8 L15 17 L23 3 L31 17 L40 8 L43 26 Z" fill="#c99a17"/><rect x="3" y="24" width="40" height="5" rx="2" fill="#a77d0c"/><circle cx="23" cy="3" r="2.6" fill="#ffe9a8"/><circle cx="6" cy="8" r="2.2" fill="#ffe9a8"/><circle cx="40" cy="8" r="2.2" fill="#ffe9a8"/><circle cx="23" cy="19" r="2.4" fill="#c8175d"/></svg>';
 
@@ -310,6 +334,13 @@ $("copyBtn").addEventListener("click",async()=>{
   catch(e){ta.select();b.textContent="Sélectionne le texte ci-dessous et copie-le"}
   setTimeout(()=>b.textContent="Copier mon classement",3000);
 });
+$("linkBtn").addEventListener("click",async()=>{
+  const url=permalink(),ta=$("linkTxt"),b=$("linkBtn");
+  ta.value=url;ta.hidden=false;
+  try{await navigator.clipboard.writeText(url);b.textContent="Lien copié, envoie-le toi !"}
+  catch(e){ta.select();b.textContent="Sélectionne le lien ci-dessous et copie-le"}
+  setTimeout(()=>b.textContent="Copier mon lien perso",3000);
+});
 let armed=false;
 $("resetBtn").addEventListener("click",()=>{
   const b=$("resetBtn");
@@ -318,7 +349,14 @@ $("resetBtn").addEventListener("click",()=>{
 });
 function start(d){
   if(d&&d.notes)S=Object.assign(S,d);
-  else{try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}}
+  else{
+    let fromHash=null,fromLocal=null;
+    try{const m=location.hash.match(/^#s=([\w-]+)/);if(m)fromHash=decState(m[1])}catch(e){}
+    try{const raw=localStorage.getItem(KEY);if(raw)fromLocal=JSON.parse(raw)}catch(e){}
+    const best=fromHash&&(!fromLocal||(fromHash.u||0)>=(fromLocal.u||0))?fromHash:fromLocal;
+    if(best)S=Object.assign(S,best);
+    if(fromHash&&best===fromHash){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  }
   S.res=S.res||{};S.stage=S.stage||0;syncStage();
   $("juror").value=S.name||"";
   renderGrid();renderPodium();
